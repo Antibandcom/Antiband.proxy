@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minh Thư Store - Hệ Thống AntiBand</title>
+    <style>
+        :root {
+            --primary-color: #00ff88;
+            --error-color: #ff4444;
+            --bg-dark: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --text-white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.1);
+            text-align: center;
+            width: 380px;
+            border: 1px solid #333;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #444;
+            background: #252525;
+            color: white;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: var(--primary-color);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background-color: var(--primary-color);
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            filter: brightness(1.1);
+        }
+
+        .status-box {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 10px;
+            display: none;
+            animation: slideIn 0.4s ease-out;
+            font-weight: 500;
+        }
+
+        .success {
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        .error {
+            background: rgba(255, 68, 68, 0.1);
+            color: var(--error-color);
+            border: 1px solid var(--error-color);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>ANTI-BAND VIP</h2>
+    
+    <div class="input-group">
+        <input type="text" id="user-id" placeholder="Nhập ID Game của bạn..." autocomplete="off">
+    </div>
+
+    <div class="input-group">
+        <input type="text" id="key-input" placeholder="Nhập Key kích hoạt..." autocomplete="off">
+    </div>
+    
+    <button onclick="checkAndActivate()">KÍCH HOẠT NGAY</button>
+
+    <div id="status-message" class="status-box"></div>
+</div>
+
+<script>
+    // Danh sách Key vĩnh viễn
+    const validKeys = [
+        "KeyVipThSon-WebDuyetAntiband",
+        "ProxyVipPromax-DepzaiNhatVuTruTest-kakaka",
+        "KeyVipTobiCheatIos-ProxyVip-DepZaiPromax-Kakaka",
+        "ThSonCheatIos-keyvip-kaka",
+        "TobiCheatIos-VipPromaxProxy"
+    ];
+
+    function checkAndActivate() {
+        const userId = document.getElementById('user-id').value.trim();
+        const userKey = document.getElementById('key-input').value.trim();
+        const statusBox = document.getElementById('status-message');
+
+        if (userId === "") {
+            alert("Vui lòng điền ID!");
+            return;
+        }
+
+        // Kiểm tra Key
+        if (validKeys.includes(userKey)) {
+            // Key đúng
+            statusBox.innerHTML = "Chúc mừng key thành công đã bật antiband vĩnh viễn!";
+            statusBox.className = "status-box success";
+            statusBox.style.display = 'block';
+            
+            // Khóa nút sau khi thành công
+            document.querySelector('button').disabled = true;
+            document.querySelector('button').style.backgroundColor = "#444";
+        } else {
+            // Key sai
+            statusBox.innerHTML = "Đéo có key vô nhóm ad share";
+            statusBox.className = "status-box error";
+            statusBox.style.display = 'block';
+        }
+    }
+</script>
+
+</body>
+</html>
